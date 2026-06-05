@@ -6,7 +6,7 @@ CVM++ is a lightweight, custom scripting language that parses a proprietary synt
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 The compilation and execution pipeline is modeled as follows:
 
@@ -17,7 +17,7 @@ The compilation and execution pipeline is modeled as follows:
 
 ---
 
-## ⚡ Language Features
+## Language Features
 
 CVM++ supports a variety of modern programming constructs:
 
@@ -32,7 +32,7 @@ CVM++ supports a variety of modern programming constructs:
 
 ---
 
-## 💻 Sample Code
+## Sample Code
 
 Here is a quick example of a CVM++ script calculating the first 10 numbers in the Fibonacci sequence:
 
@@ -58,7 +58,7 @@ while (i < n) {
 
 ---
 
-## 🚀 Build Instructions
+## Build Instructions
 
 ### Option 1: Using Make / CMake
 If you have CMake installed:
@@ -77,7 +77,7 @@ g++ -I include src/main.cpp src/lexer.cpp src/parser.cpp src/compiler.cpp src/vm
 
 ---
 
-## 🎮 Usage
+## Usage
 
 CVM++ provides a REPL (Read-Eval-Print Loop) for interactive programming, as well as a File Runner to execute scripts.
 
@@ -104,7 +104,7 @@ Pass the path to a `.cvm` script as an argument to execute it:
 
 ---
 
-## 🧪 Included Test Scripts
+## Included Test Scripts
 
 The `scripts/` directory contains a variety of scripts to test different functionalities:
 
