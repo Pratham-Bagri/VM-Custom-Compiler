@@ -45,6 +45,8 @@ To reproduce these metrics on your local machine, compile the benchmark suite wi
 g++ -O3 -I include src/lexer.cpp src/parser.cpp src/compiler.cpp src/vm.cpp src/opcode.cpp benchmarks/benchmark.cpp -o cvm_bench
 ./cvm_bench
 
+---
+
 ## Sample Code
 
 Here is a quick example of a CVM++ script calculating the first 10 numbers in the Fibonacci sequence:
