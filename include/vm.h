@@ -32,7 +32,7 @@ public:
     // Testing helpers
     Value getGlobal(const std::string& name) const;
     const std::vector<Value>& getStack() const { return m_stack; }
-
+    uint64_t getInstructionCount() const { return m_instructionCount; }
 private:
     // ── Execution state ──────────────────────────────────────
     const Chunk*                             m_chunk   = nullptr;
@@ -51,4 +51,5 @@ private:
 
     // ── Runtime error helper ──────────────────────────────────
     [[noreturn]] void runtimeError(const std::string& msg);
+    uint64_t m_instructionCount = 0;
 };

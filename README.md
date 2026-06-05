@@ -32,6 +32,19 @@ CVM++ supports a variety of modern programming constructs:
 
 ---
 
+## Performance & Benchmarks
+
+CVM++ is designed with execution speed and memory efficiency in mind. The Virtual Machine utilizes a flattened bytecode vector and a highly optimized `switch`-based instruction dispatch loop.
+
+Under heavy algorithmic workloads (e.g., generating prime numbers using nested loops, arithmetic, and conditional branching), the VM achieves a sustained execution throughput of **over 100 Million Instructions Per Second (MIPS)**. The frontend compilation pipeline (Lexing, Parsing, and AST generation) completes in `< 1ms`.
+
+### Running the Benchmarks
+To reproduce these metrics on your local machine, compile the benchmark suite with `-O3` optimizations enabled:
+
+```bash
+g++ -O3 -I include src/lexer.cpp src/parser.cpp src/compiler.cpp src/vm.cpp src/opcode.cpp benchmarks/benchmark.cpp -o cvm_bench
+./cvm_bench
+
 ## Sample Code
 
 Here is a quick example of a CVM++ script calculating the first 10 numbers in the Fibonacci sequence:

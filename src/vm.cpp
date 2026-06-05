@@ -6,6 +6,7 @@ void VM::reset() {
     m_globals.clear();
     m_ip = 0;
     m_chunk = nullptr;
+    m_instructionCount = 0;
 }
 
 Value VM::getGlobal(const std::string& name) const {
@@ -61,9 +62,11 @@ void VM::runtimeError(const std::string& msg) {
 void VM::execute(const Chunk& chunk) {
     m_chunk = &chunk;
     m_ip = 0;
+    m_instructionCount = 0;
 
     while (true) {
         OpCode instruction = static_cast<OpCode>(readByte());
+        m_instructionCount++;
 
         switch (instruction) {
             case OpCode::OP_CONSTANT: {
