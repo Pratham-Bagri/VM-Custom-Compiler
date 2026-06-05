@@ -44,7 +44,7 @@ To reproduce these metrics on your local machine, compile the benchmark suite wi
 ```bash
 g++ -O3 -I include src/lexer.cpp src/parser.cpp src/compiler.cpp src/vm.cpp src/opcode.cpp benchmarks/benchmark.cpp -o cvm_bench
 ./cvm_bench
-
+```
 ---
 
 ## Sample Code
