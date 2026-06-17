@@ -1,9 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 //  CVM++ — main.cpp
 //  Entry point: REPL mode (no args) or File-runner mode (one arg).
-//
-//  Phase 0 milestone: compiles and prints a version banner.
-//  Phases 2-7 will wire in the real Lexer → Parser → Compiler → VM pipeline.
 // ─────────────────────────────────────────────────────────────────────────────
 #include <iostream>
 #include <fstream>
@@ -24,14 +21,13 @@ void runFile(const std::string& path);
 
 // ─────────────────────────────────────────────────────────────────────────────
 int main(int argc, char* argv[]) {
-    std::cout << "CVM++ v" << CVM_VERSION
-              << " — Stack-Based Virtual Machine & Custom Compiler\n";
+    std::cout << "CVM++ v" << CVM_VERSION << " - Stack-Based Virtual Machine & Custom Compiler\n";
 
     if (argc == 1) {
-        // No arguments → interactive REPL
+        // No arguments => interactive REPL
         runREPL();
     } else if (argc == 2) {
-        // One argument → execute a .cvm file
+        // One argument => execute a .cvm file
         runFile(argv[1]);
     } else {
         std::cerr << "Usage: cvm [script.cvm]\n";
@@ -43,6 +39,7 @@ int main(int argc, char* argv[]) {
 // ─────────────────────────────────────────────────────────────────────────────
 //  Run a string of CVM source code through the pipeline.
 // ─────────────────────────────────────────────────────────────────────────────
+
 void runSource(const std::string& source, VM& vm) {
     // Phase 2: Lexer
     Lexer lexer(source);
@@ -72,7 +69,7 @@ void runSource(const std::string& source, VM& vm) {
     }
 
     // Uncomment to see disassembled bytecode:
-    // chunk.disassemble("Bytecode");
+    chunk.disassemble("Bytecode");
 
     // Phase 6: VM
     try {

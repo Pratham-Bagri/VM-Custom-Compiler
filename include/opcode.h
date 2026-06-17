@@ -18,22 +18,22 @@ enum class OpCode : uint8_t {
     OP_POP,             // Discard the top-of-stack value
 
     // ── Arithmetic ────────────────────────────────────────────
-    OP_ADD,             // pop b, pop a → push a + b
-    OP_SUBTRACT,        // pop b, pop a → push a - b
-    OP_MULTIPLY,        // pop b, pop a → push a * b
-    OP_DIVIDE,          // pop b, pop a → push a / b  (runtime error if b==0)
-    OP_NEGATE,          // pop a        → push -a
+    OP_ADD,             // pop b, pop a -> push a + b
+    OP_SUBTRACT,        // pop b, pop a -> push a - b
+    OP_MULTIPLY,        // pop b, pop a -> push a * b
+    OP_DIVIDE,          // pop b, pop a -> push a / b  (runtime error if b == 0)
+    OP_NEGATE,          // pop a        -> push -a
 
-    // ── Comparison (result is 1=true or 0=false) ─────────────
-    OP_EQUAL,           // pop b, pop a → push (a == b)
-    OP_NOT_EQUAL,       // pop b, pop a → push (a != b)
-    OP_LESS,            // pop b, pop a → push (a < b)
-    OP_GREATER,         // pop b, pop a → push (a > b)
-    OP_LESS_EQUAL,      // pop b, pop a → push (a <= b)
-    OP_GREATER_EQUAL,   // pop b, pop a → push (a >= b)
+    // ── Comparison (result is 1 (= true) or 0 (= false)) ─────────────
+    OP_EQUAL,           // pop b, pop a -> push (a == b)
+    OP_NOT_EQUAL,       // pop b, pop a -> push (a != b)
+    OP_LESS,            // pop b, pop a -> push (a < b)
+    OP_GREATER,         // pop b, pop a -> push (a > b)
+    OP_LESS_EQUAL,      // pop b, pop a -> push (a <= b)
+    OP_GREATER_EQUAL,   // pop b, pop a -> push (a >= b)
 
     // ── Logical ───────────────────────────────────────────────
-    OP_NOT,             // pop a        → push (!a)  i.e. 0→1, non-zero→0
+    OP_NOT,             // pop a        -> push (!a)  i.e. 0 -> 1, non-zero -> 0
 
     // ── Boolean literals ──────────────────────────────────────
     OP_TRUE,            // Push 1 (true)

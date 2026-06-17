@@ -19,14 +19,15 @@
 // ── Forward declaration for the visitor / dispatch pattern ───────────────────
 struct ASTNode {
     virtual ~ASTNode() = default;
+    virtual size_t countNodes() const { return 1; }
 };
 
 using NodePtr = std::unique_ptr<ASTNode>;
 using NodeList = std::vector<NodePtr>;
 
-// ═════════════════════════════════════════════════════════════════════════════
+// -----------------------------------------------------------------------------
 //  Expression nodes
-// ═════════════════════════════════════════════════════════════════════════════
+// -----------------------------------------------------------------------------
 
 // Numeric literal — e.g.  42
 struct NumberLiteral : ASTNode {
@@ -43,14 +44,14 @@ struct BoolLiteral : ASTNode {
 // Variable reference — e.g.  x
 struct Identifier : ASTNode {
     std::string name;
-    int         line;   // for runtime error messages
+    int line;   // for runtime error messages
     Identifier(std::string n, int l) : name(std::move(n)), line(l) {}
 };
 
-// Unary expression — e.g.  -x  !flag
+// Unary expression — e.g.  -x !flag
 struct UnaryExpr : ASTNode {
     TokenType op;
-    NodePtr   operand;
+    NodePtr operand;
     UnaryExpr(TokenType op, NodePtr operand)
         : op(op), operand(std::move(operand)) {}
 };
@@ -58,8 +59,8 @@ struct UnaryExpr : ASTNode {
 // Binary expression — e.g.  a + b  x == y
 struct BinaryExpr : ASTNode {
     TokenType op;
-    NodePtr   left;
-    NodePtr   right;
+    NodePtr left;
+    NodePtr right;
     BinaryExpr(TokenType op, NodePtr left, NodePtr right)
         : op(op), left(std::move(left)), right(std::move(right)) {}
 };
@@ -67,22 +68,22 @@ struct BinaryExpr : ASTNode {
 // Assignment expression — e.g.  x = 10 + 5
 struct AssignExpr : ASTNode {
     std::string name;
-    NodePtr     value;
-    int         line;
+    NodePtr value;
+    int line;
     AssignExpr(std::string name, NodePtr value, int line)
         : name(std::move(name)), value(std::move(value)), line(line) {}
 };
 
-// ═════════════════════════════════════════════════════════════════════════════
+// -----------------------------------------------------------------------------
 //  Statement nodes
-// ═════════════════════════════════════════════════════════════════════════════
+// -----------------------------------------------------------------------------
 
 // let x = <expr>;
 struct LetStmt : ASTNode {
     std::string name;
-    NodePtr     initializer;
-    LetStmt(std::string name, NodePtr init)
-        : name(std::move(name)), initializer(std::move(init)) {}
+    NodePtr initializer;
+    LetStmt(std::string name, NodePtr init) 
+    : name(std::move(name)), initializer(std::move(init)) {}
 };
 
 // print <expr>;

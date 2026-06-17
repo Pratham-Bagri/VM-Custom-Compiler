@@ -56,7 +56,7 @@ std::vector<Token> Lexer::tokenize() {
         scanToken();
     }
 
-    m_tokens.push_back(Token{TokenType::EOF_TOKEN, "", m_line});
+    m_tokens.push_back(Token{"", m_line, TokenType::EOF_TOKEN});
     return m_tokens;
 }
 
@@ -87,13 +87,13 @@ bool Lexer::match(char expected) {
 
 void Lexer::addToken(TokenType type) {
     std::string text = m_source.substr(m_start, m_current - m_start);
-    m_tokens.push_back(Token{type, text, m_line});
+    m_tokens.push_back(Token{text, m_line, type});
 }
 
 void Lexer::addError(const std::string& message) {
     m_hadError = true;
     std::cerr << "[line " << m_line << "] Error: " << message << "\n";
-    m_tokens.push_back(Token{TokenType::ERROR, message, m_line});
+    m_tokens.push_back(Token{message, m_line, TokenType::ERROR});
 }
 
 void Lexer::scanToken() {

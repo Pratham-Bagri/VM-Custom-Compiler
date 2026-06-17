@@ -6,9 +6,10 @@
 //  Implemented in Phase 2 (Lexer).
 // ─────────────────────────────────────────────────────────────────────────────
 #include <string>
+#include <cstdint>
 
 // ── Token type enumeration ───────────────────────────────────────────────────
-enum class TokenType {
+enum class TokenType : uint8_t {
     // ── Literals ─────────────────────────────────────────
     NUMBER,         // e.g.  42  100  0
     TRUE_KW,        // true
@@ -55,9 +56,9 @@ enum class TokenType {
 
 // ── Token struct ─────────────────────────────────────────────────────────────
 struct Token {
-    TokenType   type;
     std::string lexeme;  // Raw text of the token as it appears in source
     int         line;    // 1-based line number (for error messages)
+    TokenType   type;
 };
 
 // ── Utility: human-readable name for a TokenType (handy for debug output) ───
